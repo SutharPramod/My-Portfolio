@@ -1,4 +1,5 @@
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+
+import { FaGithub, FaArrowUpRightFromSquare } from "react-icons/fa6";
 import useReveal from "../hooks/useReveal";
 
 import portfolioImg from "/projects/portfolio.webp";
@@ -7,120 +8,257 @@ import jobsphereImg from "/projects/jobsphere.webp";
 
 const projects = [
   {
+    number: "01",
     name: "Portfolio Website",
-    description: "A personal portfolio built with React + Vite and Tailwind CSS.",
+    category: "PERSONAL WEBSITE",
+    description:
+      "A personal portfolio built with React, Vite, and Tailwind CSS to showcase my skills, projects, and development journey.",
     github: "https://github.com/SutharPramod/My-Portfolio",
     live: "https://sutharpramod.github.io/My-Portfolio/",
-    tech: ["React", "Tailwind CSS", "Framer Motion", "GSAP", "React Icons", "Lucide React","Vite"],
+    tech: [
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "GSAP",
+      "React Icons",
+      "Lucide React",
+      "Vite",
+    ],
     image: portfolioImg,
+    featured: true,
   },
   {
-    name: "E-Commerce-Website",
-    description:"A simple static online store built with HTML, CSS, and JavaScript.",
+    number: "02",
+    name: "E-Commerce Website",
+    category: "WEB DEVELOPMENT",
+    description:
+      "A simple static online store built with HTML, CSS, and JavaScript, featuring a clean shopping interface.",
     github: "https://github.com/SutharPramod/E-Commerce-Website",
     live: "https://sutharpramod.github.io/E-Commerce-Website/",
-    tech: ["HTML","CSS","JavaScript"],
+    tech: ["HTML", "CSS", "JavaScript"],
     image: ecommerceImg,
+    featured: false,
   },
   {
-    name: "JobSphere-Your-Tech-Job-Board",
-    description: "JobSphere is a modern and responsive job board application.",
+    number: "03",
+    name: "JobSphere",
+    category: "JOB BOARD APPLICATION",
+    description:
+      "A modern and responsive tech job board application designed to make browsing job opportunities easier.",
     github: "https://github.com/SutharPramod/JobSphere-Your-Tech-Job-Board",
     live: "https://sutharpramod.github.io/JobSphere-Your-Tech-Job-Board/",
     tech: ["React", "Lucide React", "Tailwind CSS", "Vite"],
     image: jobsphereImg,
+    featured: false,
   },
 ];
+
+function ProjectLinks({ project }) {
+  return (
+    <div className="flex flex-wrap gap-3 mt-7">
+      <a
+        href={project.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 px-4 py-3 text-sm border border-white/10 text-gray-300 hover:text-lime-400 hover:border-lime-400/40 transition-all duration-300"
+      >
+        <FaGithub size={16} />
+        Source Code
+      </a>
+
+      <a
+        href={project.live}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 px-4 py-3 text-sm bg-lime-400 text-black font-semibold hover:bg-lime-300 transition-all duration-300"
+      >
+        Live Preview
+        <FaArrowUpRightFromSquare size={13} />
+      </a>
+    </div>
+  );
+}
 
 export default function Projects({ onVisible }) {
   const [ref, visible] = useReveal((isVisible) => {
     if (isVisible && onVisible) onVisible();
   });
 
-  return (
-    <section id="projects" ref={ref} className="py-24 bg-black/90 backdrop-blur-sm text-gray-200">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2
-          className={`text-4xl font-bold mb-12 transition-all duration-700
-          ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-        >
-          My <span className="text-indigo-400">Projects</span>
-        </h2>
+  const featuredProject = projects[0];
+  const otherProjects = projects.slice(1);
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <div
-              key={project.name}
-              className={`group flex flex-col justify-between rounded-2xl
-                bg-gray-900/80 backdrop-blur-md border border-gray-800
-                transition-all duration-500
-                hover:border-indigo-500/50 hover:-translate-y-2
-                hover:shadow-[0_20px_50px_rgba(99,102,241,0.2)]
-                ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+  return (
+    <section
+      id="projects"
+      ref={ref}
+      className="relative overflow-hidden bg-transparent text-white py-28 px-6 md:px-12"
+    >
+            <div className="absolute top-1/4 left-0 w-80 h-80 bg-lime-400/[0.04] blur-[120px] rounded-full pointer-events-none" />
+
+      <div className="relative z-10 max-w-7xl mx-auto">
+
+        <div
+          className={`transition-all duration-1000 ${
+            visible
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-10"
+          }`}
+        >
+          <div className="flex items-center gap-4 mb-12">
+            <span className="text-lime-400 text-sm tracking-widest font-mono">
+              03 /
+            </span>
+            <div className="h-px w-12 bg-lime-400/50" />
+            <span className="text-gray-500 uppercase text-xs tracking-[0.3em]">
+              Things I've built
+            </span>
+          </div>
+
+          <div className="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-16">
+            <h2 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight">
+              Selected
+              <br />
+              <span className="text-lime-400">works.</span>
+            </h2>
+
+            <p className="text-gray-400 leading-relaxed max-w-sm md:pb-3">
+              A collection of projects where I turn ideas into functional
+              digital experiences while learning and experimenting with
+              different technologies.
+            </p>
+          </div>
+        </div>
+
+        {/* Featured project */}
+        <article
+          style={{ transitionDelay: "150ms" }}
+          className={`group grid lg:grid-cols-[1.25fr_0.75fr] border border-white/10 bg-white/[0.02] hover:border-lime-400/30 transition-all duration-700 ${
+            visible
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-12"
+          }`}
+        >
+          <div className="relative min-h-[260px] md:min-h-[420px] overflow-hidden">
+            <img
+              src={featuredProject.image}
+              alt={`${featuredProject.name} screenshot`}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+
+            <span className="absolute top-5 left-5 px-3 py-2 bg-black/70 backdrop-blur-md text-xs text-lime-400 font-mono tracking-widest">
+              FEATURED PROJECT
+            </span>
+
+            <span className="absolute bottom-5 right-5 text-white/70 text-xs font-mono">
+              01 / 03
+            </span>
+          </div>
+
+          <div className="flex flex-col justify-center p-7 md:p-10 lg:p-12">
+            <span className="text-xs text-lime-400 tracking-[0.25em] font-mono mb-5">
+              {featuredProject.category}
+            </span>
+
+            <h3 className="text-3xl md:text-4xl font-bold tracking-tight group-hover:text-lime-400 transition-colors">
+              {featuredProject.name}
+            </h3>
+
+            <p className="text-gray-400 leading-relaxed mt-5 text-sm md:text-base">
+              {featuredProject.description}
+            </p>
+
+            <div className="flex flex-wrap gap-2 mt-7">
+              {featuredProject.tech.map((tech) => (
+                <span
+                  key={tech}
+                  className="text-[10px] uppercase tracking-wider px-3 py-2 border border-white/10 text-gray-400"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <ProjectLinks project={featuredProject} />
+          </div>
+        </article>
+
+        <div className="grid md:grid-cols-2 gap-6 mt-8">
+          {otherProjects.map((project, i) => (
+            <article
+              key={project.number}
+              style={{ transitionDelay: `${300 + i * 150}ms` }}
+              className={`group flex flex-col border border-white/10 bg-white/[0.02] hover:border-lime-400/30 transition-all duration-700 ${
+                visible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-12"
+              }`}
             >
-              {/* Image Container with Overflow Hidden for Zoom */}
-              <div className="relative h-48 overflow-hidden rounded-t-2xl">
+              <div className="relative h-64 md:h-72 overflow-hidden">
                 <img
                   src={project.image}
-                  alt={project.name}
-                  // Added 'transition-transform' and 'group-hover:scale-110'
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  alt={`${project.name} screenshot`}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
-                {/* Overlay that darkens slightly on hover */}
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500" />
+
+                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500" />
+
+                <span className="absolute top-5 left-5 text-xs font-mono tracking-widest bg-black/70 backdrop-blur-md text-lime-400 px-3 py-2">
+                  {project.number}
+                </span>
               </div>
 
-              {/* Content Section */}
-              <div className="p-6 flex flex-col justify-between flex-1">
-                <div>
-                  <h3 className="text-2xl font-semibold mb-3 group-hover:text-indigo-400 transition-colors">
-                    {project.name}
-                  </h3>
-                  <p className="text-gray-400 mb-5 leading-relaxed text-sm">
-                    {project.description}
-                  </p>
+              <div className="flex flex-col flex-1 p-7">
+                <span className="text-xs text-lime-400 tracking-[0.2em] font-mono">
+                  {project.category}
+                </span>
 
-                  {/* Tech Stack - Refined design */}
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-[10px] uppercase tracking-wider px-3 py-1 rounded-md
-                        bg-indigo-500/10 text-indigo-300 border border-indigo-500/20"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                <h3 className="text-2xl font-bold mt-4 group-hover:text-lime-400 transition-colors">
+                  {project.name}
+                </h3>
+
+                <p className="text-sm text-gray-400 leading-relaxed mt-4">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 mt-6">
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-[10px] uppercase tracking-wider px-3 py-2 border border-white/10 text-gray-400"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
 
-                {/* Action Links */}
-                <div className="flex gap-4 mt-8">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg
-                    bg-gray-800 text-gray-200 hover:bg-gray-700 transition-all duration-300 active:scale-95"
-                  >
-                    <FaGithub /> GitHub
-                  </a>
-
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg
-                    bg-indigo-600 text-white hover:bg-indigo-500 transition-all duration-300 
-                    shadow-lg shadow-indigo-500/20 active:scale-95"
-                  >
-                    <FaExternalLinkAlt size={14} /> Live
-                  </a>
+                <div className="mt-auto">
+                  <ProjectLinks project={project} />
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
+
+        <div className="flex flex-col sm:flex-row justify-between gap-4 mt-16 pt-7 border-t border-white/10">
+          <p className="text-sm text-gray-500">
+            More ideas. More experiments. More projects ahead.
+          </p>
+
+          <a
+            href="https://github.com/SutharPramod"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm text-lime-400 hover:text-lime-300 transition-colors"
+          >
+            Explore GitHub
+            <FaArrowUpRightFromSquare size={12} />
+          </a>
+        </div>
+
       </div>
     </section>
   );

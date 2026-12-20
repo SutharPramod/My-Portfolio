@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { FaBars, FaTimes } from "react-icons/fa";
+import { FaBars } from "react-icons/fa6";
 
 export default function Navbar({ activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -14,93 +14,178 @@ export default function Navbar({ activeSection }) {
     { name: "Contact", href: "#contact" },
   ];
 
-  const active = navLinks.find((link) => link.href === activeSection)?.name ?? "Home";
+  const active =
+    navLinks.find((link) => link.href === activeSection)?.name ?? "Home";
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 30);
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+
     handleScroll();
     window.addEventListener("scroll", handleScroll);
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <nav
-      className={`
-        fixed top-4 left-1/2 -translate-x-1/2
-        w-[95%] max-w-7xl z-50 rounded-2xl
-        transition-all duration-300
-        ${scrolled
-          ? "bg-black/90 backdrop-blur-sm/70 backdrop-blur-xl shadow-xl"
-          : "bg-black/90 backdrop-blur-sm/50 backdrop-blur-md"}
-        border border-white/10
-      `}
-    >
-      <div className="flex justify-between items-center px-6 py-4">
-        
-        {/* Logo */}
-        <div className="font-bold text-2xl text-white  ">
-          Pramod<span className="text-indigo-400">.</span>
-        </div>
-
-        {/* Desktop Links */}
-        <div className="hidden md:flex gap-8">
-          {navLinks.map(link => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`
-                relative text-sm font-medium transition
-                ${active === link.name
-                  ? "text-white"
-                  : "text-gray-400 hover:text-white"}
-                after:absolute after:left-0 after:-bottom-1
-                after:h-0.5 after:bg-indigo-400
-                after:transition-all after:duration-300
-                ${active === link.name ? "after:w-full" : "after:w-0"}
-              `}
-            >
-              {link.name}
-            </a>
-          ))}
-        </div>
-
-        {/* Mobile Button */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-xl text-white"
-        >
-          {menuOpen ? <FaTimes /> : <FaBars />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      <div
+    <>
+      <nav
         className={`
-          fixed inset-0 bg-black/90 backdrop-blur-sm/80 backdrop-blur-xl
-          flex flex-col items-center justify-center gap-10
-          transition-transform duration-300 md:hidden
-          ${menuOpen ? "translate-x-0" : "-translate-x-full"}
+          fixed top-4 left-1/2 -translate-x-1/2
+          w-[94%] max-w-7xl z-50
+          border border-white/10
+          transition-all duration-300
+          ${
+            scrolled
+              ? "bg-[#09090b]/95 backdrop-blur-xl shadow-2xl"
+              : "bg-[#09090b]/70 backdrop-blur-lg"
+          }
         `}
       >
-        {navLinks.map(link => (
+        <div className="flex justify-between items-center px-5 md:px-8 py-4">
           <a
-            key={link.name}
-            href={link.href}
-            onClick={() => setMenuOpen(false)}
-            className={`
-              text-3xl font-semibold transition
-              ${active === link.name
-                ? "text-white"
-                : "text-gray-400 hover:text-white"}
-            `}
+            href="#hero"
+            onClick={closeMenu}
+            className="text-2xl font-bold tracking-tight text-white group"
           >
-            {link.name}
+            Pramod<span className="text-lime-400 group-hover:text-white transition-colors">.</span>
           </a>
-        ))}
+
+          <div className="hidden md:flex items-center gap-7 lg:gap-9">
+            {navLinks.map((link) => {
+              const isActive = active === link.name;
+
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`
+                    relative py-2 text-sm font-medium
+                    transition-colors duration-300
+                    ${
+                      isActive
+                        ? "text-lime-400"
+                        : "text-gray-400 hover:text-white"
+                    }
+                  `}
+                >
+                  {link.name}
+                  <span
+                    className={`
+                      absolute left-0 -bottom-1 h-[2px]
+                      bg-lime-400 transition-all duration-300
+                      ${isActive ? "w-full" : "w-0"}
+                    `}
+                  />
+                </a>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            className="md:hidden w-10 h-10 flex items-center justify-center
+                       border border-white/10 text-white
+                       hover:text-lime-400 hover:border-lime-400/50
+                       transition-all duration-300"
+          >
+            <FaBars size={18} />
+          </button>
+        </div>
+      </nav>
+
+      <div
+        id="mobile-navigation"
+        aria-hidden={!menuOpen}
+        className={`
+          fixed inset-0 z-40 bg-[#09090b]/[0.98] backdrop-blur-2xl
+          flex flex-col justify-center px-10
+          transition-all duration-500 md:hidden
+          ${
+            menuOpen
+              ? "opacity-100 visible"
+              : "opacity-0 invisible pointer-events-none"
+          }
+        `}
+      >
+        <div className="flex items-center gap-3 mb-10">
+          <span className="w-2 h-2 bg-lime-400" />
+          <span className="text-xs text-gray-500 tracking-[0.3em] uppercase">
+            Navigation
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-5">
+          {navLinks.map((link, i) => {
+            const isActive = active === link.name;
+
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                tabIndex={menuOpen ? 0 : -1}
+                onClick={closeMenu}
+                aria-current={isActive ? "location" : undefined}
+                className={`
+                  flex items-center gap-5
+                  text-4xl sm:text-5xl font-bold tracking-tight
+                  transition-all duration-300
+                  ${
+                    isActive
+                      ? "text-lime-400"
+                      : "text-white hover:text-lime-400"
+                  }
+                  ${
+                    menuOpen
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-5 opacity-0"
+                  }
+                `}
+                style={{ transitionDelay: menuOpen ? `${i * 70}ms` : "0ms" }}
+              >
+                <span className="text-xs text-gray-600 font-mono">
+                  0{i + 1}
+                </span>
+                {link.name}
+              </a>
+            );
+          })}
+        </div>
+
+        <div className="absolute bottom-10 left-10 right-10 flex justify-between items-center border-t border-white/10 pt-5">
+          <span className="text-xs text-gray-600 tracking-widest">
+            PRAMOD.DEV
+          </span>
+
+          <span className="text-xs text-lime-400 font-mono">
+            LET'S CONNECT ✳
+          </span>
+        </div>
       </div>
-    </nav>
+    </>
   );
 }

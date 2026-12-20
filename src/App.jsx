@@ -7,6 +7,7 @@ import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Education from "./components/Education";
+import WaterLoader from "./components/WaterLoader";
 
 function App() {
   const [activeSection, setActiveSection] = useState("#hero");
@@ -15,20 +16,9 @@ function App() {
     setActiveSection(sectionId);
   }, []);
 
-  useEffect(() => {
-    const handleContextMenu = (e) => {
-      e.preventDefault();
-    };
-
-    document.addEventListener("contextmenu", handleContextMenu);
-
-    return () => {
-      document.removeEventListener("contextmenu", handleContextMenu);
-    };
-  }, []);
-
   return (
-    <div>
+    <div className="relative">
+      <WaterLoader />
       <Navbar activeSection={activeSection} />
       <Hero onVisible={() => handleSectionVisible("#hero")} />
       <About onVisible={() => handleSectionVisible("#about")} />
