@@ -1,36 +1,51 @@
 ﻿# My Portfolio
 
-A modern personal portfolio website built with React, Vite, and Tailwind CSS.
-This project showcases an interactive one-page layout with sections for introduction, skills, projects, education, contact details, and animated transitions.
+A modern, interactive personal portfolio website built with React 19, Vite, and Tailwind CSS 4. This one-page site showcases skills, projects, education, and contact details with custom canvas-based animations, scroll-triggered reveals, and a polished dark theme.
 
-## ✅ Project Overview
+## ✨ Highlighted Features
 
-This portfolio is designed as a clean and responsive developer landing page. It includes:
+- **Animated water loader** — an entrance screen that types out "FULL STACK DEVELOPER" on load before revealing the site (`src/components/WaterLoader.jsx`).
+- **ASCII image reveal** — a canvas-powered effect on the hero profile image: hover reveals the real photo through an ASCII glyph lens that tracks your cursor (`AsciiReveal` in `Hero.jsx`).
+- **3D tilt card** — the developer portrait tilts in 3D space as you move the mouse over it.
+- **Scroll-reveal animations** — sections fade and slide into view via an `IntersectionObserver`-based `useReveal` hook as you scroll.
+- **Cube & orbit decorations** — decorative 3D cubes (`Cube3D`) and animated orbit rings (`OrbitRing`) dotted around the hero section.
+- **Projects showcase** — a featured project card plus additional projects, each with live demo and source links.
+- **Copy-to-clipboard email** — one-click email copy in the contact section.
+- **Resume download** — direct link to a hosted resume.
+- **Fully responsive** — works on mobile, tablet, and desktop with a collapsible navigation menu and active-section scroll spy.
+- **Smooth scrolling** — native smooth scroll between sections.
 
-- A **navigation bar** for quick scrolling to page sections.
-- A **hero section** for a personal introduction and call-to-action.
-- An **about section** highlighting experience and background.
-- A **skills section** showcasing technical abilities.
-- A **projects section** for featured work.
-- An **education section** for academic and certification details.
-- A **contact section** with contact details or form.
-- A **footer** with additional links and branding.
+## 🧰 Sections
 
-## 🧰 Technologies Used
+- **Hero** — personal introduction, skill chips, social links, and the interactive ASCII portrait.
+- **About** — developer profile card, core technologies, and interests ("Things I enjoy").
+- **Skills** — grouped into Frontend Development, Backend Development, Programming Languages, and Tools & Platforms.
+- **Projects** — Portfolio Website, ResumeCraft, and VibeCode UI with descriptions, tech stacks, and links.
+- **Education** — a vertical timeline from secondary school through the in-progress BCA degree.
+- **Contact** — email with copy-to-clipboard, social links, and a "start a conversation" mailto button.
+- **Footer** — branding, social icons, and back-to-top link.
 
-- **React 19**
-- **Vite**
-- **Tailwind CSS 4**
-- **Framer Motion**
-- **GSAP**
-- **React Icons**
-- **Lucide React**
+## 🛠️ Technologies
+
+- **React 19** — UI library
+- **Vite 7** — build tool and dev server
+- **Tailwind CSS 4** — utility-first styling (via `@tailwindcss/vite`)
+- **Canvas 2D API** — custom ASCII image rendering in the hero
+- **Framer Motion** and **GSAP** — animation dependencies
+- **React Icons** (fa6, fa, si) and **Lucide React** — iconography
+- **Intersection Observer** — scroll reveal behavior
 
 ## 📁 Project Structure
 
 ```
 My-Portfolio/
 ├─ public/
+│  ├─ Profile.png
+│  ├─ favicon.jpg
+│  └─ projects/
+│     ├─ Portfolio.png
+│     ├─ ResumeCraft.png
+│     └─ VibecodeUi.png
 ├─ src/
 │  ├─ components/
 │  │  ├─ About.jsx
@@ -40,7 +55,8 @@ My-Portfolio/
 │  │  ├─ Hero.jsx
 │  │  ├─ Navbar.jsx
 │  │  ├─ Projects.jsx
-│  │  └─ Skills.jsx
+│  │  ├─ Skills.jsx
+│  │  └─ WaterLoader.jsx
 │  ├─ hooks/
 │  │  └─ useReveal.js
 │  ├─ App.css
@@ -87,45 +103,43 @@ npm run build
 npm run preview
 ```
 
+### Deploy to GitHub Pages
+
+```bash
+npm run deploy
+```
+
 ## 🛠️ Available Scripts
 
-- `npm run dev` - Start the Vite development server.
-- `npm run build` - Create a production build.
-- `npm run preview` - Preview the production build locally.
-- `npm run lint` - Run ESLint across the project.
+- `npm run dev` — Start the Vite development server.
+- `npm run build` — Create a production build.
+- `npm run preview` — Preview the production build locally.
+- `npm run lint` — Run ESLint across the project.
+- `npm run deploy` — Build and deploy to GitHub Pages.
 
-## ✨ Customization
+## 📦 Featured Projects
+
+| Project | Description | Tech |
+|---------|-------------|------|
+| **Portfolio Website** | This personal portfolio with smooth animations, interactive sections, and a polished UX. | React, Tailwind CSS, Framer Motion, GSAP, Vite |
+| **ResumeCraft** | Client-side resume builder with live A4 previews, inline editing, undo/redo, and PDF/HTML export. | React 19, Vite 8, Tailwind CSS v4, jsPDF, LocalStorage |
+| **VibeCode UI** | Frontend design toolkit for themes, palettes, gradients, typography scales, and reusable UI components. | React, Vite, Tailwind CSS, LocalStorage |
+
+Each project links to its source code and a live preview.
+
+## 🧩 Customization
 
 To update the portfolio content:
 
-1. Open `src/components/Hero.jsx` to change the main greeting and introduction.
-2. Edit `src/components/About.jsx` for the personal story and background.
-3. Modify `src/components/Skills.jsx` to update listed skills.
-4. Update `src/components/Projects.jsx` with your featured projects.
-5. Adjust `src/components/Education.jsx` for academic and certification details.
-6. Customize `src/components/Contact.jsx` to change contact info or messaging.
+1. `src/components/Hero.jsx` — main greeting, introduction, skill chips, social links, resume link.
+2. `src/components/About.jsx` — personal story, background, core technologies, interests.
+3. `src/components/Skills.jsx` — grouped skills (frontend, backend, languages, tools).
+4. `src/components/Projects.jsx` — featured and additional projects.
+5. `src/components/Education.jsx` — academic timeline entries.
+6. `src/components/Contact.jsx` — contact email and social links.
+7. `src/components/WaterLoader.jsx` — the entrance loader text and timing.
 
-## 🎨 Styling and Animations
-
-- `tailwind.config.js` configures Tailwind CSS for utility-first styling.
-- `src/index.css` and `src/App.css` contain base styles.
-- `src/hooks/useReveal.js` provides scroll reveal animation behavior.
-- Animations are enhanced using **Framer Motion** and **GSAP**.
-
-## 📌 Notes
-
-- This is a **static front-end portfolio** without a back-end.
-- You can deploy the site to platforms like **Vercel**, **Netlify**, or **GitHub Pages**.
-
-## 💡 Deployment
-
-For deployment, simply build the app and upload the `dist/` output to your hosting provider.
-
-```bash
-npm run build
-```
-
-Then follow your host's instructions for publishing static sites.
+Styling lives in `tailwind.config.js`, `src/index.css`, and `src/App.css`. Scroll reveal behavior is in `src/hooks/useReveal.js`.
 
 ## 📄 License
 
