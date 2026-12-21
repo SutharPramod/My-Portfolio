@@ -2,9 +2,9 @@
 import { FaGithub, FaArrowUpRightFromSquare } from "react-icons/fa6";
 import useReveal from "../hooks/useReveal";
 
-import portfolioImg from "/projects/portfolio.webp";
-import ecommerceImg from "/projects/ecommerce.webp";
-import jobsphereImg from "/projects/jobsphere.webp";
+import PortfolioImg from "/projects/Portfolio.png";
+import ResumeCraftImg from "/projects/ResumeCraft.png";
+import VibecodeUiImg from "/projects/VibecodeUi.png";
 
 const projects = [
   {
@@ -12,7 +12,7 @@ const projects = [
     name: "Portfolio Website",
     category: "PERSONAL WEBSITE",
     description:
-      "A personal portfolio built with React, Vite, and Tailwind CSS to showcase my skills, projects, and development journey.",
+      "A modern, responsive personal portfolio built to showcase my development skills, projects, and journey, featuring smooth animations, interactive sections, and a polished user experience.",
     github: "https://github.com/SutharPramod/My-Portfolio",
     live: "https://sutharpramod.github.io/My-Portfolio/",
     tech: [
@@ -22,34 +22,49 @@ const projects = [
       "GSAP",
       "React Icons",
       "Lucide React",
-      "Vite",
+      "Vite",   
     ],
-    image: portfolioImg,
+    image: PortfolioImg,
     featured: true,
   },
   {
     number: "02",
-    name: "E-Commerce Website",
-    category: "WEB DEVELOPMENT",
+    name: "ResumeCraft",
+    category: "RESUME BUILDER APPLICATION",
     description:
-      "A simple static online store built with HTML, CSS, and JavaScript, featuring a clean shopping interface.",
-    github: "https://github.com/SutharPramod/E-Commerce-Website",
-    live: "https://sutharpramod.github.io/E-Commerce-Website/",
-    tech: ["HTML", "CSS", "JavaScript"],
-    image: ecommerceImg,
-    featured: false,
+      "An interactive, client-side resume builder featuring real-time A4 resume previews, inline editing, ATS-friendly formatting, automatic saving, undo/redo history, and PDF/HTML export.",
+    github: "https://github.com/SutharPramod/ResumeCraft",
+    live: "https://sutharpramod.github.io/ResumeCraft/",
+    tech: [
+      "React 19",
+      "JavaScript",
+      "Vite 8",
+      "Tailwind CSS v4",
+      "Lucide React",
+      "jsPDF",
+      "LocalStorage",
+    ],
+    image: ResumeCraftImg,
+    featured: true,
   },
   {
     number: "03",
-    name: "JobSphere",
-    category: "JOB BOARD APPLICATION",
+    name: "VibeCode UI",
+    category: "DEVELOPER DESIGN TOOLKIT",
     description:
-      "A modern and responsive tech job board application designed to make browsing job opportunities easier.",
-    github: "https://github.com/SutharPramod/JobSphere-Your-Tech-Job-Board",
-    live: "https://sutharpramod.github.io/JobSphere-Your-Tech-Job-Board/",
-    tech: ["React", "Lucide React", "Tailwind CSS", "Vite"],
-    image: jobsphereImg,
-    featured: false,
+      "A frontend-only design utility platform that helps developers create themes, color palettes, gradients, typography scales, CSS effects, and reusable UI components, with live previews and exportable code.",
+    github: "https://github.com/SutharPramod/vibecode-ui",
+    live: "https://sutharpramod.github.io/vibecode-ui/",
+    tech: [
+      "React",
+      "JavaScript",
+      "Vite",
+      "Tailwind CSS",
+      "CSS",
+      "LocalStorage",
+    ],
+    image: VibecodeUiImg,
+    featured: true,
   },
 ];
 

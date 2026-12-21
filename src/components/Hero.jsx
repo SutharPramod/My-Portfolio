@@ -553,7 +553,7 @@ export default function Hero({ onVisible }) {
             </a>
 
             <a
-              href="https://drive.google.com/file/d/1c85uG8ect6_8u6VCnD_BBCu2hdtoRvDP/view?usp=sharing"
+              href="https://drive.google.com/file/d/1iEjxMWuUXlAzC1iWW1kjGwgNiqaVJju1/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-3d flex items-center gap-2 px-6 py-3.5 border border-white/20 text-white hover:border-lime-400 hover:text-lime-400 transition-all duration-300"
