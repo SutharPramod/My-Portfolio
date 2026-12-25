@@ -4,7 +4,6 @@ import {
   FaJs,
   FaReact,
   FaPython,
-  FaJava,
   FaGithub,
   FaCode,
   FaLaptopCode,
@@ -24,7 +23,6 @@ import {
   SiBootstrap,
   SiVite,
   SiPhpmyadmin,
-  SiC,
 } from "react-icons/si";
 
 import useReveal from "../hooks/useReveal";
@@ -133,11 +131,6 @@ const skillGroups = [
     number: "03",
     skills: [
       {
-        name: "C",
-        icon: <SiC />,
-        color: "text-blue-400",
-      },
-      {
         name: "C++",
         icon: <SiCplusplus />,
         color: "text-blue-500",
@@ -146,12 +139,7 @@ const skillGroups = [
         name: "Python",
         icon: <FaPython />,
         color: "text-yellow-300",
-      },
-      {
-        name: "Java",
-        icon: <FaJava />,
-        color: "text-red-400",
-      },
+      }
     ],
   },
   {
